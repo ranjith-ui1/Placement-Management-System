@@ -1,110 +1,166 @@
-import { useEffect, useState } from "react";
-import { NavLink, Outlet } from "react-router-dom";
-import Clock from "../Clock/Clock";
 import "./Dashboard.css";
+import {
+FaUserGraduate,
+FaBuilding,
+FaBriefcase,
+FaChartLine
+} from "react-icons/fa";
 
-function Dashboard() {
-  const [Totalstudents, setTotalstudents] = useState(250);
-  const [Companies, setCompanies] = useState(35);
-  const [Placed, setPlaced] = useState(180);
-  const [Pending, setPending] = useState(70);
+function Dashboard(){
 
-  const [Name, setName] = useState("Ranjith");
+const cards=[
 
-  const [students, setStudents] = useState([]);
+{
+title:"Students",
+count:250,
+icon:<FaUserGraduate/>
+},
 
-  function addstudent() {
-    setStudents(["Anand","Mastan","Dinesh"]);
-  }
+{
+title:"Companies",
+count:35,
+icon:<FaBuilding/>
+},
 
-  function increase() {
-    setTotalstudents(Totalstudents + 1);
-  }
+{
+title:"Placed",
+count:170,
+icon:<FaBriefcase/>
+},
 
-  function Addcompany() {
-    setCompanies(Companies + 1);
-  }
+{
+title:"Placement %",
+count:"92%",
+icon:<FaChartLine/>
+}
 
-  function addplaced() {
-    setPlaced(Placed + 1);
-  }
+];
 
-  function increasepending() {
-    setPending(Pending + 1);
-  }
+return(
 
-  function changename() {
-    setName("Daniyelu");
-  }
+<div className="dashboard">
 
-  function resetstudent() {
-    setTotalstudents(250);
-  }
-  function changeName(){
-    setName("Ranjith")
-  };
-  useEffect(()=>{
-    alert("Welcome admin")
-  },[]);
+<h1>Dashboard</h1>
 
-  return (
-    <div className="dashboard">
+<div className="cards">
 
-      <h1>Welcome Back, {Name}</h1>
-      <Clock/>
+{
 
-      
+cards.map((card,index)=>(
 
-      <hr />
+<div
+className="card"
+key={index}
+>
 
-      <button className="change-btn" onClick={changename}>
-        Change Name
-      </button>
+<div className="card-icon">
 
-      <div className="cards">
+{card.icon}
 
-        <div className="card">
-          <h2>{Totalstudents}</h2>
-          <p>Total Students</p>
-          <button onClick={increase}>Add Student</button>
-          <button onClick={resetstudent}>Reset</button>
-        </div>
+</div>
 
-        <div className="card">
-          <h2>{Companies}</h2>
-          <p>Companies</p>
-          <button onClick={Addcompany}>Add Company</button>
-        </div>
+<h2>{card.count}</h2>
 
-        <div className="card">
-          <h2>{Placed}</h2>
-          <p>Placed Students</p>
-          <button onClick={addplaced}>Increase</button>
-        </div>
+<p>{card.title}</p>
 
-        <div className="card">
-          <h2>{Pending}</h2>
-          <p>Pending Students</p>
-          <button onClick={increasepending}>Increase</button>
-        </div>
+</div>
 
-      </div>
+))
 
-      <div className="student-list">
-        <button onClick={addstudent}>Show Students</button>
+}
 
-        <ul>
-          {students.map((student, index) => (
-            <li key={index}>{student}</li>
-          ))}
-        </ul>
-      </div>
+</div>
 
-      {/* Nested Routes Render Here */}
-      <Outlet />
+<div className="dashboard-bottom">
 
-    </div>
-  );
+<div className="recent">
+
+<h2>Recent Placements</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+
+<th>Company</th>
+
+<th>Package</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>Rahul</td>
+
+<td>TCS</td>
+
+<td>7 LPA</td>
+
+</tr>
+
+<tr>
+
+<td>Anjali</td>
+
+<td>Infosys</td>
+
+<td>6 LPA</td>
+
+</tr>
+
+<tr>
+
+<td>Ravi</td>
+
+<td>Accenture</td>
+
+<td>5 LPA</td>
+
+</tr>
+
+<tr>
+
+<td>Sneha</td>
+
+<td>Capgemini</td>
+
+<td>5.5 LPA</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div className="quick-actions">
+
+<h2>Quick Actions</h2>
+
+<button>Add Student</button>
+
+<button>Add Company</button>
+
+<button>Generate Report</button>
+
+<button>View Placements</button>
+
+</div>
+
+</div>
+
+</div>
+
+)
+
 }
 
 export default Dashboard;

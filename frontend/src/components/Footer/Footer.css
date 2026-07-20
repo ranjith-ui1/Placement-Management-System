@@ -1,6 +1,15 @@
-footer{
-    height:60px;
-    background-color: black;
-    color: white;
-  
+.footer{
+
+background:#c8c573;
+
+color:white;
+
+text-align:center;
+
+padding:18px;
+
+font-size:16px;
+
+margin-top:20px;
+
 }

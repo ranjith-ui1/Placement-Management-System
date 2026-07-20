@@ -1,26 +1,57 @@
-import './NavBar.css';
-import { Link } from "react-router-dom";
+import "./Navbar.css";
+import {
+FaSearch,
+FaBell,
+FaUserCircle
+} from "react-icons/fa";
 
-function NavBar() {
-  return (
-    <nav className='navbar'>
+function Navbar(){
 
-      <h2>Placement Management System</h2>
+return(
 
-      <div className='profile'>
-        Welcome, student
-      
-        <Link to="/login">
-          Login
-        </Link>
+<nav className="navbar">
 
-        <Link to="/register">
-          Register
-        </Link>
-      </div>
+<div className="logo">
 
-    </nav>
-  );
+Placement Management System
+
+</div>
+
+<div className="search-box">
+
+<FaSearch/>
+
+<input
+type="text"
+placeholder="Search..."
+/>
+
+</div>
+
+<div className="navbar-right">
+
+<FaBell className="nav-icon"/>
+
+<div className="profile">
+
+<FaUserCircle className="profile-icon"/>
+
+<div>
+
+<h4>Admin</h4>
+
+<p>Placement Officer</p>
+
+</div>
+
+</div>
+
+</div>
+
+</nav>
+
+)
+
 }
 
-export default NavBar;
+export default Navbar;
