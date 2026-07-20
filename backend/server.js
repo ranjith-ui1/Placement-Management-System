@@ -3,10 +3,12 @@ import studentRoutes from "./routes/studentRoutes.js"
 import companyRoutes from "./routes/companyRoutes.js"
 import homeRoutes from "./routes/homeRoutes.js"
 import connectDB from "./config/db.js";
+import cors from "cors";
 
 const app = express();
 //Middleware - converts json-object
 app.use(express.json());
+app.use(cors());
 
 //call connection db
 connectDB();
