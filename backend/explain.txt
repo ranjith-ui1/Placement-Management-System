@@ -1,0 +1,88 @@
+placemets:
+Login API
+Student API
+Tudent APICompany API
+
+node .js ---technically yes( more difficult)
+
+express
+simple
+fast
+minimal
+easy routing
+middle ware support
+REST API frndly
+Huge community
+in react:
+<Routes>
+<route path="/home"
+element={<dasnboard />} />
+</Routes>
+
+Route:
+tells express what should happen 
+when particular 
+url is requested
+
+        React--->
+        JSON {
+            id:100,
+            name:"Ranjith
+        }
+        
+        app.use(express.json())
+        this converts json - js object
+        |
+      Express
+Middleware: middleware is a function That runs before the 
+        request reaches the route
+         //Middleware
+           
+        React
+         |
+        json
+         |
+        Express.json()
+         |
+        js object
+         |
+        Route
+
+What is REST API?
+REST : Representational State Transfer
+collections of URL's that allows the frontend and backend to communicate
+
+Example:
+            React
+              |
+            Get /students
+              |
+            Express
+              |
+            students
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+schemas:
+A schema defines the structure of doucments
+inside a collections
+                      or
+  schema tells mongodb what fields
+  a doucment should contain
