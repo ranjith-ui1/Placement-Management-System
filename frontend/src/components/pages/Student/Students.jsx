@@ -5,55 +5,110 @@ import "./Student.css";
 import api from "../../../api/api";
 
 function Students() {
-  const [students, setStudents] = useState([]);
-  const [loading,setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  
- 
-  
-  async function fetchStudent(){
-    try{
-      setLoading(true)
-      const response= await api.get("/students");
-      setStudents(response.data.students);
-    }catch(error){
-      console.log(error)
-    }
-    finally{
-      setLoading(false);
-    }
-    
-  };
-   useEffect(()=>{
-    fetchStudent();
-  },[])
 
-  function deleteStudent(id) {
+    const [students, setStudents] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [search, setSearch] = useState("");
 
-        const updatedStudents = students.filter(
-            (student) => student.id !== id
+    async function fetchStudents() {
+
+        try {
+
+            setLoading(true);
+
+            const response = await api.get("/students");
+
+            setStudents(response.data.students);
+
+        } catch (error) {
+
+            console.log(error);
+
+            alert("Failed to fetch students.");
+
+        } finally {
+
+            setLoading(false);
+
+        }
+
+    }
+
+    useEffect(() => {
+
+        fetchStudents();
+
+    }, []);
+
+    async function deleteStudent(id) {
+
+        const confirmDelete = window.confirm(
+            "Are you sure you want to delete this student?"
         );
 
-        setStudents(updatedStudents);
+        if (!confirmDelete) return;
 
-        localStorage.setItem(
-            "students",
-            JSON.stringify(updatedStudents)
-        );
+        try {
+
+            const response = await api.delete(`/students/${id}`);
+
+            alert(response.data.message);
+
+            fetchStudents();
+
+        } catch (error) {
+
+            console.log(error);
+
+            alert(error.response?.data?.message || "Delete Failed");
+
+        }
+
     }
 
-    const filteredStudents = students.filter((student) =>
-        student.studentName.toLowerCase().includes(search.toLowerCase()) ||
-        student.rollNo.toLowerCase().includes(search.toLowerCase()) ||
-        student.email.toLowerCase().includes(search.toLowerCase()) ||
-        student.branch.toLowerCase().includes(search.toLowerCase())
-    );
+    async function searchStudents(keyword) {
+
+        try {
+
+            if (keyword.trim() === "") {
+
+                fetchStudents();
+                return;
+
+            }
+
+            const response = await api.get(
+                `/students/search?keyword=${keyword}`
+            );
+
+            setStudents(response.data.students);
+
+        } catch (error) {
+
+            console.log(error);
+
+        }
+
+    }
+
+    function handleSearch(e) {
+
+        const value = e.target.value;
+
+        setSearch(value);
+
+        searchStudents(value);
+
+    }
 
     if (loading) {
-        return <h2>Loading....</h2>;
+
+        return <h2>Loading Students...</h2>;
+
     }
 
     return (
+
         <div className="student-page">
 
             <h1>Student Management</h1>
@@ -63,17 +118,21 @@ function Students() {
             <div className="student-header">
 
                 <Link to="/Register">
+
                     <button className="add-btn">
-                        Add New Student
+
+                        + Add New Student
+
                     </button>
+
                 </Link>
 
                 <input
                     type="text"
-                    placeholder="🔍 Search Student..."
                     className="search-bar"
+                    placeholder="🔍 Search Student..."
                     value={search}
-                    onChange={(e) => setSearch(e.target.value)}
+                    onChange={handleSearch}
                 />
 
             </div>
@@ -84,7 +143,9 @@ function Students() {
             />
 
         </div>
+
     );
+
 }
 
 export default Students;

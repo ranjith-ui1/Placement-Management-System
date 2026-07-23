@@ -5,7 +5,7 @@
 }
 
 .dashboard h1{
-    color:#ce8d58;
+    color:#0f3d91;
     margin-bottom:30px;
 }
 
@@ -37,7 +37,7 @@
 
 .card h2{
     font-size:38px;
-    color:#c6b954;
+    color:#0f3d91;
 }
 
 .card p{
@@ -65,7 +65,7 @@
 }
 
 .recent th{
-    background:#71a44e;
+    background:#0f3d91;
     color:white;
     padding:12px;
 }
@@ -83,7 +83,7 @@
 }
 
 .quick-actions button{
-    background:#3ba748;
+    background:#0f3d91;
     color:white;
     border:none;
     padding:14px;
@@ -92,7 +92,7 @@
 }
 
 .quick-actions button:hover{
-    background:#abcb3a;
+    background:#2563eb;
 }
 
 @media(max-width:900px){

@@ -97,7 +97,7 @@ key={index}
 
 <tr>
 
-<td>Rahul</td>
+<td>Dinesh</td>
 
 <td>TCS</td>
 

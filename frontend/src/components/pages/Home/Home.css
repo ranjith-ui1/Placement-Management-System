@@ -5,7 +5,7 @@
 }
 
 .welcome-card{
-    background:#c8c573;
+    background:linear-gradient(135deg,#0f3d91,#2563eb);
     color:white;
     padding:40px;
     border-radius:15px;

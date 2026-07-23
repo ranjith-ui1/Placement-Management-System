@@ -14,7 +14,7 @@ function Login() {
 
         e.preventDefault();
 
-        if(email==="ranjith@gmail.com" && password==="ranjith123"){
+        if(email==="ravuriranjithkumar2004@gmail.com" && password==="Ranjith@123"){
 
             localStorage.setItem("isLoggedIn","true");
 
